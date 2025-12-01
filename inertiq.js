@@ -2,6 +2,7 @@ import express, {json} from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import {timeLogger} from "sj-node";
+import studentRouter from './routes/students-routes.js';
 
 dotenv.config()
 
@@ -24,6 +25,7 @@ const corsOption = {
 
 app.use(json());
 app.use(cors(corsOption))
+app.use('/students', studentRouter)
 
 app.listen(PORT, () => {
     timeLogger({
